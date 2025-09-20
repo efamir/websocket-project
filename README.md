@@ -1,6 +1,7 @@
 # Websocket Project
 ## Setup Instructions
 ### Requirements
+- OS: Linux / macOS (Recommended) or Windows (with limitations)
 - Python 3.8+ (developed and tested on Python 3.12)
 - Redis server<br>
 [Install Redis | Docs](https://redis.io/docs/latest/operate/oss_and_stack/install/archive/install-redis/)
@@ -36,13 +37,12 @@ You can use <strong>wrk</strong> for example:<br>
 ``wrk -t4 -c50 -d60s http://127.0.0.1:8000/``
 ## Graceful shutdown
 ### Graceful shutdown works in 4 steps
-On startup:
-1. The app gets and stores default handlers for the SIGTERM and SIGINT signals.
-2. Maps custom handlers to signals.
-
-On Catching the signal:
-3. Performs custom handler execution while skipping duplicate signals
-4. Executes default handler for the signal stored in the begging.
+1. <strong>On startup:</strong>
+   2. The app gets and stores default handlers for the SIGTERM and SIGINT signals. 
+   3. Maps custom handlers to signals.
+2. <strong>On Catching the signal:</strong>
+   3. Performs custom handler execution while skipping duplicate signals 
+   4. Executes default handler for the signal stored in the begging.
 
 ### Custom handler
 It's the asynchronous loop that executes until:
@@ -56,6 +56,7 @@ in the Redis set variable, so no worker will finish until all the clients across
 <br>
 Broadcasting also works using multiple workers, because the app uses the Redis pub/sub system where, when posted, each worker will
 send the message to all its connections.
+<br><sub>Note: Windows doesn't support graceful shutdown with multiple workers due to asynchronous signal handling limitations.
 
 ### Example Screenshots
 On receiving the signal:<br>
