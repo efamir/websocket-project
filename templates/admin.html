@@ -1,0 +1,25 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Admin Panel</title>
+    <script src="/static/js/admin.js" defer></script>
+</head>
+<body>
+    <main>
+        <h1>Admin Panel</h1>
+        <section>
+            <form id="sendMessageForm" action="/send_message" method="POST">
+                <label for="messageText">Message: </label>
+                <input type="text" name="text" id="messageText" autocomplete="off" placeholder="Enter your message" required/>
+                <button>Send</button>
+            </form>
+        </section>
+        <section>
+            <h2>Active connections:</h2>
+            <ol id="activeConnectionsList"></ol>
+        </section>
+    </main>
+</body>
+</html>
